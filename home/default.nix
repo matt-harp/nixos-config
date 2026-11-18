@@ -5,6 +5,8 @@
     ./ssh.nix
     ./starship.nix
     ./niri.nix
+    ./wallpaper.nix
     ./waybar.nix
+    ./dux-shell.nix
   ];
 }

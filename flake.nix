@@ -14,6 +14,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    helium = {
+      url = "github:oxcl/nix-flake-helium-browser";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     impermanence = {
       url = "github:Nix-community/impermanence";
     };
@@ -25,6 +30,21 @@
     niri = {
       url = "github:sodiboo/niri-flake";
       # inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    dux-shell = {
+      url = "github:duxlabs-dev/dux-shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    raddebugger = {
+      url = "github:EpicGames/raddebugger";
+      flake = false;
+    };
+
+    nnd = {
+      url = "github:al13n321/nnd";
+      flake = false;
     };
   };
 

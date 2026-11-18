@@ -21,7 +21,7 @@ in
     ];
 
     environment.systemPackages = [
-      pkgs.jetbrains.idea
+      pkgs.jetbrains.clion
     ];
   };
 }

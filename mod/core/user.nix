@@ -31,13 +31,32 @@ in
     };
   };
 
+  options.user.desktopShell = lib.mkOption {
+    description = "Desktop shell";
+    type = lib.types.enum [
+      "waybar"
+      "dux"
+    ];
+    default = "waybar";
+  };
+
   config = {
     programs.niri.enable = true; # TODO move from here!!!
+
+    # Persist dux-shell configuration and session state across impermanence-managed reboots.
+    user.persist.directories = lib.mkIf (config.user.desktopShell == "dux") [
+      ".config/dms"
+      ".local/state/dms"
+    ];
+
     home-manager = {
       useUserPackages = true;
       useGlobalPkgs = true;
       backupFileExtension = "bak";
-      extraSpecialArgs = { inherit inputs username host; };
+      extraSpecialArgs = {
+        inherit inputs username host;
+        desktopShell = config.user.desktopShell;
+      };
       users.${username} = {
         imports = [
           ../../home

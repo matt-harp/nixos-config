@@ -1,4 +1,6 @@
 {
+  config,
+  desktopShell,
   pkgs,
   lib,
   ...
@@ -6,7 +8,7 @@
 with lib;
 {
   programs.waybar = {
-    enable = true;
+    enable = desktopShell == "waybar";
     systemd.enable = true;
     package = pkgs.waybar;
     settings = [

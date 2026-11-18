@@ -59,7 +59,6 @@
     users.users.root.hashedPasswordFile = "/persist/passwords/root";
 
     boot.initrd = {
-      systemd.enable = true;
       supportedFilesystems = [ "btrfs" ];
   
       systemd.services.rollback = {

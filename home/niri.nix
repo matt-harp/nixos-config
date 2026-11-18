@@ -1,5 +1,6 @@
 {
   config,
+  desktopShell,
   inputs,
   pkgs,
   ...
@@ -15,6 +16,10 @@
   };
   programs.niri = {
     enable = true;
+    # Use the nixpkgs package, matching the session installed by the NixOS
+    # module. The niri-flake package still expects libdisplay-info 0.2, which
+    # current nixpkgs no longer provides.
+    package = pkgs.niri;
     settings = {
       input.mouse.accel-speed = 1.0;
       gestures.hot-corners.enable = false;
@@ -46,6 +51,29 @@
           };
           clip-to-geometry = true;
         }
+        {
+          # Steam's notification toasts ("friend is now playing ...", achievement
+          # unlocks, etc.) bypass the notification daemon and show up as floating
+          # windows with a fixed "notificationtoasts_N_desktop" title (see the niri
+          # wiki "Application Issues" page). Reposition them to the bottom-right
+          # corner of the primary monitor and leave them unfocused.
+          matches = [
+            {
+              app-id = "steam";
+              title = "^notificationtoasts_[0-9]+_desktop$";
+            }
+          ];
+          open-floating = true;
+          open-focused = false;
+          # DP-3 is the primary monitor (marked <primary>yes</primary> in
+          # ~/.config/monitors.xml). See `niri msg outputs` for the current names.
+          open-on-output = "DP-3";
+          default-floating-position = {
+            x = 16;
+            y = 16;
+            relative-to = "bottom-right";
+          };
+        }
       ];
 
       binds =
@@ -65,7 +93,8 @@
           "Mod+Print".action = sh "niri msg action screenshot-window";
 
           "Mod+T".action = spawn "kitty";
-          "Mod+Space".action = spawn "fuzzel";
+          "Mod+Space".action =
+            if desktopShell == "dux" then sh "dms ipc call spotlight toggle" else spawn "fuzzel";
 
           "Mod+Shift+E".action = quit;
           "Mod+Q".action = close-window;
@@ -180,7 +209,7 @@
   services.playerctld.enable = true;
 
   programs.fuzzel = {
-    enable = true;
+    enable = desktopShell == "waybar";
     settings = {
       main.launch-prefix = "niri msg action spawn --";
       main.terminal = "kitty";
@@ -201,8 +230,6 @@
     enable = true;
     themeFile = "Catppuccin-Mocha";
   };
-  
-  
 
   home.pointerCursor = {
     enable = true;
